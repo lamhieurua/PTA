@@ -1,0 +1,11 @@
+# Preserve exact byte contents so BabyLeeSiniuchi Ed25519 SIGNATURE.json
+# SHA-256 hashes remain valid across Windows, macOS, and Linux checkouts.
+*.py -text
+*.json -text
+*.pub -text
+*.bat -text
+*.spec -text
+*.ps1 -text
+*.md -text
+LICENSE -text
+NOTICE -text

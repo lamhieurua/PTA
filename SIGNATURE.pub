@@ -1,0 +1,8 @@
+# PTA FlowRegime Studio — Official Digital Signature Public Key
+# Signer: BabyLeeSiniuchi
+# Notice: Copyright (c) 2026 BabyLeeSiniuchi. All Rights Reserved.
+# Algorithm: Ed25519 (RFC 8032)
+# Fingerprint: BLS-209A-FE83-B5FB-F19E
+signer=BabyLeeSiniuchi
+fingerprint=BLS-209A-FE83-B5FB-F19E
+ed25519_public_key=bf8450cc685d2da28d4582b199f15a9bc8cc68313b962ad1951d0341cf0a76cf

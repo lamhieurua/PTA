@@ -1,0 +1,315 @@
+{
+  "audited_at": "2026-12-20T19:14:23.717078",
+  "total_catalog_rows": 10000,
+  "total_unique_files": 10000,
+  "missing_files": [],
+  "origin_counts": {
+    "raw_baseline": 1000,
+    "raw_expanded": 9000
+  },
+  "source_type_counts": {
+    "analytical": 40,
+    "benchmark_digitized": 4073,
+    "physics_calibrated_synthetic": 5760,
+    "real_field": 127
+  },
+  "test_type_counts": {
+    "DD": 152,
+    "Falloff": 1866,
+    "PBU": 7982
+  },
+  "audited_regime_coverage": {
+    "total_unique_files": 10000,
+    "group_counts": {
+      "WBS": 10000,
+      "Fracture_Linear": 1206,
+      "Bilinear": 694,
+      "IARF": 10000,
+      "Dual_Porosity": 2507,
+      "PSS": 1861,
+      "Constant_Pressure": 1258,
+      "Sealing_Fault": 4182
+    },
+    "note": "Tổng lượt qua 8 lớp đa nhãn lớn hơn total_unique_files."
+  },
+  "catalog_regime_coverage_raw": {
+    "WBS": 9000,
+    "Fracture_Linear": 1082,
+    "Bilinear": 688,
+    "IARF": 9000,
+    "Dual_Porosity": 2956,
+    "PSS": 1613,
+    "Constant_Pressure": 1250,
+    "Sealing_Fault": 2778
+  },
+  "duplicates": {
+    "duplicate_file_sha256_groups": 0,
+    "duplicate_file_sha256_extra_files": 0,
+    "duplicate_curve_hash_groups": 6,
+    "duplicate_curve_hash_extra_files": 6,
+    "cross_raw_vs_expanded_curve_hash_overlaps": 5,
+    "top_duplicate_curve_groups": [
+      {
+        "curve_hash": "697e56b84c719f8a",
+        "count": 2,
+        "sample_ids": [
+          "orig_0031",
+          "orig_0048"
+        ]
+      },
+      {
+        "curve_hash": "c5c68411c9a96f88",
+        "count": 2,
+        "sample_ids": [
+          "orig_0037",
+          "exp_petro_00957"
+        ]
+      },
+      {
+        "curve_hash": "ac89cb02de8acc2b",
+        "count": 2,
+        "sample_ids": [
+          "orig_0039",
+          "exp_petro_00959"
+        ]
+      },
+      {
+        "curve_hash": "5834d06732537301",
+        "count": 2,
+        "sample_ids": [
+          "orig_0040",
+          "exp_petro_00960"
+        ]
+      },
+      {
+        "curve_hash": "8f0fa003a420b534",
+        "count": 2,
+        "sample_ids": [
+          "orig_0050",
+          "exp_petro_00510"
+        ]
+      },
+      {
+        "curve_hash": "a4174516ea724b63",
+        "count": 2,
+        "sample_ids": [
+          "orig_0051",
+          "exp_petro_00511"
+        ]
+      }
+    ]
+  },
+  "cross_folder_well_sharing": {
+    "shared_well_ids_count": 5,
+    "shared_well_ids": [
+      "VOLVE_NO_15_9_F_11_H",
+      "VOLVE_NO_15_9_F_12_H",
+      "VOLVE_NO_15_9_F_14_H",
+      "VOLVE_NO_15_9_F_15_D",
+      "VOLVE_NO_15_9_F_1_C"
+    ],
+    "volve_raw_windows": {
+      "VOLVE_NO_15_9_F_11_H": 12,
+      "VOLVE_NO_15_9_F_12_H": 12,
+      "VOLVE_NO_15_9_F_14_H": 12,
+      "VOLVE_NO_15_9_F_15_D": 12,
+      "VOLVE_NO_15_9_F_1_C": 7,
+      "VOLVE_VOLVE_UNKNOWN": 5
+    },
+    "volve_expanded_windows": {
+      "VOLVE_NO_15_9_F_11_H": 6,
+      "VOLVE_NO_15_9_F_12_H": 2,
+      "VOLVE_NO_15_9_F_14_H": 23,
+      "VOLVE_NO_15_9_F_15_D": 7,
+      "VOLVE_NO_15_9_F_1_C": 3
+    },
+    "petrobras_raw_case_ids_count": 825,
+    "petrobras_expanded_row_ids_count": 3199,
+    "petrobras_row_id_overlap_count": 0
+  },
+  "label_discrepancy_counts": {
+    "MISLABELED_IN_HARVEST": 457,
+    "SCHEMA_DRIFT": 914
+  },
+  "sample_label_discrepancies": [
+    {
+      "sample_id": "exp_petro_01413",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00018.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01414",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00024.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01415",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00035.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01416",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00056.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01417",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00058.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01418",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00063.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01419",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00071.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01420",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00094.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01421",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00098.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01422",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00104.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01423",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00105.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01424",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00119.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01425",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00136.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01426",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00137.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01427",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00148.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01428",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00156.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01429",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00169.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01430",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00181.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01431",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00187.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01432",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00201.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01433",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00235.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01434",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00241.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01435",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00249.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01436",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00265.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    },
+    {
+      "sample_id": "exp_petro_01437",
+      "filepath": "data/raw_expanded/petrobras_ext_channel_00272.csv",
+      "catalog_regimes": "WBS|Fracture_Linear|IARF",
+      "audited_regimes": "WBS|Fracture_Linear|IARF|Sealing_Fault",
+      "reason": "SCHEMA_DRIFT: raw/ includes Sealing_Fault, raw_expanded/ omits Sealing_Fault"
+    }
+  ],
+  "petrobras_metric_rw_le_0_20_files_detected": 4024,
+  "external_saphir_files_available": 0,
+  "external_saphir_status": "PENDING_USER_EXTERNAL_DATA",
+  "manifest_csv_path": "data/data_manifest_audited.csv"
+}

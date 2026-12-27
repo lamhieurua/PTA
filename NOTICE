@@ -1,0 +1,15 @@
+PTA FlowRegime Studio
+Copyright (c) 2026 BabyLeeSiniuchi. All Rights Reserved.
+
+Official Digital Signature Identity : BabyLeeSiniuchi
+Signature Algorithm                 : Ed25519 (RFC 8032) + SHA-256 Canonical Manifest
+Signed Manifest File                : SIGNATURE.json
+Public Verification Key             : SIGNATURE.pub
+
+To verify that every source file in this project is authentic and has not been
+tampered with or plagiarized from BabyLeeSiniuchi, run:
+
+    python scripts/sign_and_verify_copyright.py --verify
+
+Any unauthorized modification to source files, copyright metadata, or signature
+files will cause cryptographic verification to fail.

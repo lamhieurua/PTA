@@ -1,0 +1,52 @@
+{
+  "version": "v5_hierarchical_local_rtx4060",
+  "trained_at": "2026-12-26T23:32:28.535015",
+  "well_classes": [
+    "vertical_radial",
+    "ufvf",
+    "icvf",
+    "fcvf",
+    "partial_penetration",
+    "horizontal_well"
+  ],
+  "reservoir_classes": [
+    "homogeneous",
+    "dual_porosity_pss",
+    "dual_porosity_transient",
+    "dual_permeability",
+    "multilayer_commingled",
+    "radial_composite",
+    "linear_composite"
+  ],
+  "boundary_classes": [
+    "infinite",
+    "single_sealing_fault",
+    "intersecting_faults",
+    "parallel_faults_channel",
+    "u_shaped_3_faults",
+    "closed_circular",
+    "closed_rectangular",
+    "linear_constant_pressure",
+    "circular_constant_pressure"
+  ],
+  "num_samples": 5400,
+  "num_points": 128,
+  "split_sizes": {
+    "train": 4050,
+    "val": 810,
+    "test": 540
+  },
+  "best_val_mean_acc": 0.68971,
+  "test_metrics": {
+    "n_test": 540,
+    "well_acc_pct": 60.0,
+    "well_macro_f1_pct": 43.61,
+    "reservoir_acc_pct": 59.81,
+    "reservoir_macro_f1_pct": 36.06,
+    "boundary_acc_pct": 89.26,
+    "boundary_macro_f1_pct": 88.72,
+    "regimes8_full_match_pct": 54.81
+  },
+  "gen_elapsed_sec": 26.21,
+  "train_elapsed_sec": 34.55
+}

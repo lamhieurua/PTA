@@ -1,0 +1,42 @@
+{
+  "core": {
+    "name": "PTA_FlowRegime_Studio_Core_Portable_v4.2",
+    "root_zip": "E:\\project\\PTA_FlowRegime_Studio_Core_Portable_v4.2.zip",
+    "reports_zip": "E:\\project\\reports\\PTA_FlowRegime_Studio_Core_Portable_v4.2.zip",
+    "sha256_file": "E:\\project\\PTA_FlowRegime_Studio_Core_Portable_v4.2.zip.sha256.txt",
+    "sha256": "1300f023a4ba55b40ead2ff1518890f15168c8b0dc8e212e24a98674ea84240a",
+    "file_count": 366,
+    "size_bytes": 295480989,
+    "size_mb": 281.79,
+    "size_gb": 0.275,
+    "elapsed_sec": 2.47,
+    "copyright_signature": {
+      "signer": "BabyLeeSiniuchi",
+      "key_fingerprint": "BLS-209A-FE83-B5FB-F19E",
+      "manifest_sha256": "42085d99e1bc1b954c75d34689fc411f2384da93c35cb7b677c55169faff8d5d",
+      "sync_action": "ALREADY_VERIFIED",
+      "zip_compliance_verified": true,
+      "detached_sig_file": "E:\\project\\PTA_FlowRegime_Studio_Core_Portable_v4.2.zip.babyleesiniuchi.sig.json"
+    }
+  },
+  "full": {
+    "name": "PTA_FlowRegime_Studio_Offline_Installer",
+    "root_zip": "E:\\project\\PTA_FlowRegime_Studio_Offline_Installer.zip",
+    "reports_zip": "E:\\project\\reports\\PTA_FlowRegime_Studio_Offline_Installer.zip",
+    "sha256_file": "E:\\project\\PTA_FlowRegime_Studio_Offline_Installer.zip.sha256.txt",
+    "sha256": "ceb57e2abdd7280a0b579fa5635748669f43cdc0a2e54256ff8131fdbcf7f589",
+    "file_count": 1414,
+    "size_bytes": 20152782099,
+    "size_mb": 19219.19,
+    "size_gb": 18.769,
+    "elapsed_sec": 248.94,
+    "copyright_signature": {
+      "signer": "BabyLeeSiniuchi",
+      "key_fingerprint": "BLS-209A-FE83-B5FB-F19E",
+      "manifest_sha256": "42085d99e1bc1b954c75d34689fc411f2384da93c35cb7b677c55169faff8d5d",
+      "sync_action": "ALREADY_VERIFIED",
+      "zip_compliance_verified": true,
+      "detached_sig_file": "E:\\project\\PTA_FlowRegime_Studio_Offline_Installer.zip.babyleesiniuchi.sig.json"
+    }
+  }
+}

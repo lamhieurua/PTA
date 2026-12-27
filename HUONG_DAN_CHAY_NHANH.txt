@@ -1,0 +1,45 @@
+HUONG DAN CHAY NHANH - PTA FLOWREGIME STUDIO (v4.2 / GE4141)
+==============================================================
+
+1. HAI PHIEN BAN BAN GIAO
+-------------------------
+(A) PTA_FlowRegime_Studio_Core_Portable_v4.2.zip (Ban gon nhe ~gui nhanh & demo may thuong)
+    - Gom: PTA_FlowRegime_Studio.exe, Setup.exe, ma nguon src/, app/, 4 trong so .pth,
+      v4_calibration.json, data/onnx/, demo_samples/, sample_outputs/, verification/,
+      va tep huong dan nay.
+    - KHONG gom thu muc llm_engine/ (~18 GB mo hinh Gemma 4 26B A4B) de tai va demo nhanh.
+    - Khi mo khung chat Gemma 4 trong ban Core, ung dung KHONG bi loi ma chi thong bao:
+      "Tro ly Gemma 4 (Goi mo rong tuy chon ~18 GB) chua duoc cai dat".
+
+(B) PTA_FlowRegime_Studio_Offline_Installer.zip (Ban day du offline gom ca llm_engine/)
+    - Gom toan bo thanh phan cua ban Core, kho 1.000 bo du lieu data/raw/,
+      va tron bo llm_engine/ (llama-server.exe, DLL CUDA, gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf,
+      mmproj-BF16.gguf, gemma-4-26b-a4b-petroleum-lora.gguf voi ty le scale=0.38).
+
+2. CACH KHOI CHAY NHANH (KHONG CAN CAI DAT)
+-------------------------------------------
+1. Giai nen tep .zip vao mot thu muc khong dau (vi du: D:\PTA_Studio).
+2. Double-click `PTA_FlowRegime_Studio.exe` (hoac `Run_Portable.bat`).
+   - May co GPU NVIDIA se tu dong uu tien CUDA; may khong co GPU se tu dong chay CPU.
+3. Trong giao dien:
+   - Chon `Mo File` hoac nap 1 tep trong `demo_samples/` (da gan nhan ro:
+     ANALYTICAL_DEMO_, SYNTHETIC_DEMO_, REAL_FIELD_DEMO_).
+   - Kiem tra he don vi (Field / SI / Petrobras_Metric) va loai thu via (PBU / DD / Falloff)
+     trong hop thoai Thong So Via.
+   - Bat/tat lop duong cong `Raw & Δp' ≤ 0` de soi xet diem dao ham am / phase redistribution.
+   - Xem xac suat ca 4 mang (SE-ResNet-1D, Transformer-1D, Bi-Mamba-1D, Wavelet-KAN-1D),
+     trong so dong Shannon Entropy va canh bao LOW_CONFIDENCE / POSSIBLE_OOD.
+   - Xuat Excel 4 sheet (`Xuat Bao Cao Excel`) hoac PDF va doi chieu voi tep mau trong `sample_outputs/`.
+
+3. KIEM TRA TINH TOAN VEN (SHA-256)
+-----------------------------------
+Chay lenh PowerShell tai thu muc chua tep .zip:
+    Get-FileHash -Algorithm SHA256 .\PTA_FlowRegime_Studio_Core_Portable_v4.2.zip
+So sanh gia tri Hash voi tep `.sha256.txt` di kem.
+
+4. TAI LAP KIEM CHUNG (INFERENCE-ONLY)
+--------------------------------------
+Xem day du so lieu thuc nghiem, bang ablation, confusion matrix va giai trinh 7 cau hoi
+hoi dong tai `verification/TECH_VERIFICATION_LOG.md` (hoac `docs/TECH_VERIFICATION_LOG.md`).
+De kiem chung tren du lieu gieng thuc doc lap chua tung vao train hoac tep xuat Saphir:
+    python scripts/verify_external_field.py --dir <thu_muc_du_lieu> --saphir <tep_saphir.csv>

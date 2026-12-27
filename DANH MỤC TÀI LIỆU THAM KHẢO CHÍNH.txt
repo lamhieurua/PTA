@@ -1,0 +1,11 @@
+. DANH MỤC TÀI LIỆU THAM KHẢO CHÍNH
+Bourdet, D., Ayoub, J. A., & Pirard, Y. M. (1989). Use of pressure derivative in well-test interpretation. SPE Formation Evaluation, 4(02), 293-302.
+Gringarten, A. C., Bourdet, D. P., Landel, P. A., & Kniazeff, V. J. (1979). A comparison between different skin and wellbore storage type-curves for early-time transient analysis. SPE Annual Technical Conference and Exhibition.
+Horne, R. N. (1995). Modern Well Test Analysis: A Computer-Aided Approach. Petroway, Inc.
+Towler, B. F. (2002). Fundamental Principles of Reservoir Engineering. Society of Petroleum Engineers (SPE Textbook Series Vol. 8).
+Stehfest, H. (1970). Algorithm 368: Numerical inversion of Laplace transforms [D5]. Communications of the ACM, 13(1), 47-49.
+Warren, J. E., & Root, P. J. (1963). The behavior of naturally fractured reservoirs. Society of Petroleum Engineers Journal, 3(03), 245-255.
+Equinor ASA (2018). Volve Field Data Village - Open Datasets for Research and Education. Norwegian Petroleum Directorate / Equinor.
+Liên doanh Việt - Nga Vietsovpetro (2015-2021). Các báo cáo tổng kết địa chất mỏ, thử vỉa giếng khai thác và ứng dụng nứt vỉa thủy lực tầng Oligocene và đá móng mỏ Bạch Hổ - Mỏ Rồng. Tạp chí Dầu khí & Kỷ yếu KHCN Vietsovpetro.
+Vaswani, A., et al. (2017). Attention is All You Need. Advances in Neural Information Processing Systems (NeurIPS 2017).
+He, K., Zhang, X., Ren, S., & Sun, J. (2016). Deep Residual Learning for Image Recognition. Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition (CVPR 2016).

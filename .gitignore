@@ -8,6 +8,9 @@
 # Environment files & local logs
 .env
 .env.*
+rclone.conf
+credentials.json
+token.json
 startup_error.log
 *.log
 !verification/pytest_full.log

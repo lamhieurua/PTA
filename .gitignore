@@ -11,6 +11,7 @@
 rclone.conf
 credentials.json
 token.json
+upload_drive.ps1
 startup_error.log
 *.log
 !verification/pytest_full.log

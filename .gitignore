@@ -73,6 +73,9 @@ data/v4_calibration_val_posthoc.json
 !data/v4_calibration.json
 !data/hierarchical_meta_v5.json
 
+# Local standalone export folder for pushing to GitHub/GitLab
+/git/
+
 # OS / IDE temporary files
 .DS_Store
 Thumbs.db

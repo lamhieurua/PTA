@@ -86,3 +86,4 @@ Thumbs.db
 desktop.ini
 *.tmp
 scratch_search_results.json
+scan_drive.ps1

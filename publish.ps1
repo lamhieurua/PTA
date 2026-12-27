@@ -2,6 +2,7 @@ param(
     [string]$Message = "",
     [string]$Version = "",
     [string]$DriveFile = "",
+    [string]$GitRemote = "project",
     [string]$DriveRemote = "project",
     [string]$DriveFolder = "PTA_Public_Releases",
     [switch]$DriveOnly
@@ -74,7 +75,7 @@ if ($stagedFiles) {
     if ($LASTEXITCODE -ne 0) { exit 1 }
 }
 
-git push origin $branch
+git push -u $GitRemote $branch
 if ($LASTEXITCODE -ne 0) { exit 1 }
 
 # 3. Neu co -Version (vi du v0.1, v1.2), tao va day tag de GitHub Actions tu dong goi Release
@@ -86,6 +87,6 @@ if ($Version -ne "") {
     }
     git tag $Version
     if ($LASTEXITCODE -ne 0) { exit 1 }
-    git push origin $Version
+    git push $GitRemote $Version
     if ($LASTEXITCODE -ne 0) { exit 1 }
 }

@@ -6,5 +6,5 @@ Khi duoc yeu cau phat hanh phien ban moi (vi du v1.2):
    (chi thao tac voi `project:PTA_Public_Releases`, khong dung den hay chia se thu muc cha `projectbro`), roi doc dong `DIRECT_LINK=...` in ra.
 4. Cap nhat muc phien ban moi o dau file `CHANGELOG.md` va cap nhat bang link tai trong `README.md` (tao file neu chua co).
 5. Chay
-   `powershell -ExecutionPolicy Bypass -File .\publish.ps1 -Message "release: <version> - <tom-tat-ngan>" -Version "<version>"`
+   `powershell -ExecutionPolicy Bypass -File .\publish.ps1 -Message "release: <version> - <tom-tat-ngan>" -Version "<version>" -GitRemote "project"`
    Neu bat ky buoc nao loi (xac thuc, file tren 95 MB, trung tag), dung lai ngay va bao nguyen van thong bao loi.

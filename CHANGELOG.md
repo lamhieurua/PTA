@@ -1,5 +1,29 @@
 # CHANGELOG — PTA FlowRegime Studio
 
+## v4.3 — 2026-12-28
+
+### Phát hành & Tải xuống
+- **Core Portable (`v4.3`):** `PTA_FlowRegime_Studio_Core_Portable_v4.3.zip` (`296.2 MB`, `371` tệp) — bản gọn nhẹ gồm giao diện, 4 mạng AI, `HierarchicalPTANet v5.1`, mạng trường 3D `Reservoir3DSurrogateNet`, `ONNX` và Engine 3D Petrel × AutoCAD (không gồm `llm_engine/`).
+- **Offline Installer (`v4.3`):** `PTA_FlowRegime_Studio_Offline_Installer_v4.3.zip` (`18.78 GB`, `1.419` tệp) — bản đầy đủ ngoại tuyến kèm `llm_engine/` (`Gemma 4 26B A4B` + CUDA DLLs) và dữ liệu `data/raw/`.
+
+### Huấn luyện cục bộ 4 tác tử PTA & Mô hình 3D (`NVIDIA GeForce RTX 4060`, `overlap = 0`)
+- Huấn luyện cục bộ trên `train = 6.980`, chọn checkpoint & hiệu chuẩn chỉ trên `val = 1.519`, đánh giá độc lập trên `locked_blind_test = 1.501` (`Gemma 4` giữ nguyên không huấn luyện lại).
+- Hiệu năng 4 tác tử đơn lẻ (`raw th=0.50`): `Transformer-1D` **`79.01%`**, `SE-ResNet-1D` **`78.95%`**, `Bi-Mamba-1D` **`78.35%`**, `Wavelet-KAN-1D` **`75.15%`**.
+- Trước cổng vật lý (`4-Agent Entropy`, `raw th=0.50`): Full Match **`81.01%`**, Jaccard **`93.73%`**, Macro-F1 **`93.59%`**, Brier **`0.02131`**, ECE **`0.00408`** (`Fixed 4-Agent Prior`: `81.55%`; đối chứng `BCE-Only`: `81.15%`).
+- Cấu hình vận hành sau cổng vật lý (`4-Agent Entropy + v4_calibration.json + Physics Gate`): Full Match **`70.02%`**, Jaccard **`89.08%`**, Macro-F1 **`90.62%`**, Micro-F1 **`94.26%`**, Brier **`0.02792`**, ECE **`0.01627`**.
+- Nhóm thực địa `real_field` (`n = 19`): Full Match **`57.89%`**, Jaccard **`84.21%`** (tăng từ `83.33%`); sai số tương đối `k·h` (`n = 1.348`): **`52.13%`** (Petrobras trung vị **`3.914%`**).
+- Hiệu chuẩn mới `data/v4_calibration.json` (`v4.3_Local_RTX4060_Agents_And_3D`): `T = {resnet: 2.00, transformer: 1.325, mamba: 1.275, kan: 1.075}`.
+
+### Nâng cấp `HierarchicalPTANet v5.1` & Mô hình 3D `Reservoir3DSurrogateNet`
+- **Nâng cấp `HierarchicalPTANet v5.1` (`v5.1_multiscale_pyramid`, `6.480` đường cong, `n_test = 648`):** Bổ sung đầu vào đạo hàm bậc nhất nội bộ & pyramid pooling 4 vùng thời gian; đạt `Boundary Acc = 84.10%` (`Macro-F1 = 84.15%`), `Reservoir Macro-F1 = 40.53%` (tăng từ `36.06%`), giữ fallback CPU an toàn.
+- **Bổ sung mạng trường 3D `Reservoir3DSurrogateNet` (DeepONet Branch–Trunk, `6.480` cảnh × `64` điểm, `n_test = 648` / `41.472` điểm 3D):** Đạt **`field_3d_r2 = 0.8758`** (`RMSE p_D = 2.46`), **`flux_3d_r2 = 0.6513`**, `geom_active_mae = 0.1535`; tích hợp 3 chế độ giải **`Hybrid / AI Neural 3D Field / Analytical Image-Well Exact`** trong `Reservoir3DViewerDialog` kèm fallback CPU tự động.
+
+### Kiểm thử, ONNX, Chữ ký số & Phòng sạch
+- `pytest tests/ -v`: **`184 passed, 0 failed, 3 warnings`**.
+- `ONNX` (đã xuất đồng bộ cả 8 mô hình): `FP32` đồng thuận nhãn **`100.0%`** cả 4 mạng; `INT8` đồng thuận **`100.0%`** (`Transformer`, `Bi-Mamba`, `Wavelet-KAN`) và **`98.44%`** (`SE-ResNet-1D`).
+- Chữ ký số bản quyền `BabyLeeSiniuchi` (`Ed25519`, `BLS-209A-FE83-B5FB-F19E`): **`VERIFIED 129 / 129` tệp**.
+- Clean-room CPU (`Core Portable v4.3`, không có `llm_engine/`): `0` tệp cấm, `excel_parity_max_abs_diff = 0.0`, suy luận `HierarchicalPTANet v5.1` + `Reservoir3DSurrogateNet` trên CPU và xuất 3D `PNG / .GLB / .OBJ` thành công.
+
 ## v4.2 — 2026-12-27
 
 ### Phát hành & Tải xuống

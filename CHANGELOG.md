@@ -1,6 +1,12 @@
 # CHANGELOG — PTA FlowRegime Studio
 
+Mỗi phiên bản đều có tài liệu đánh giá kỹ thuật chi tiết riêng trong thư mục `releases/`.
+
+---
+
 ## v4.3 — 2026-12-28
+
+> **Đánh giá chi tiết phiên bản:** [releases/v4.3_review.md](releases/v4.3_review.md)
 
 ### Phát hành & Tải xuống
 - **Core Portable (`v4.3`):** `PTA_FlowRegime_Studio_Core_Portable_v4.3.zip` (`296.2 MB`, `371` tệp) — bản gọn nhẹ gồm giao diện, 4 mạng AI, `HierarchicalPTANet v5.1`, mạng trường 3D `Reservoir3DSurrogateNet`, `ONNX` và Engine 3D Petrel × AutoCAD (không gồm `llm_engine/`).
@@ -24,7 +30,11 @@
 - Chữ ký số bản quyền `BabyLeeSiniuchi` (`Ed25519`, `BLS-209A-FE83-B5FB-F19E`): **`VERIFIED 129 / 129` tệp**.
 - Clean-room CPU (`Core Portable v4.3`, không có `llm_engine/`): `0` tệp cấm, `excel_parity_max_abs_diff = 0.0`, suy luận `HierarchicalPTANet v5.1` + `Reservoir3DSurrogateNet` trên CPU và xuất 3D `PNG / .GLB / .OBJ` thành công.
 
+---
+
 ## v4.2 — 2026-12-27
+
+> **Đánh giá chi tiết phiên bản:** [releases/v4.2_review.md](releases/v4.2_review.md)
 
 ### Phát hành & Tải xuống
 - **Core Portable (`v4.2`):** `PTA_FlowRegime_Studio_Core_Portable_v4.2.zip` (`281.8 MB`) — bản gọn nhẹ đầy đủ giao diện, 4 mạng AI, `HierarchicalPTANet v5`, `ONNX` và bộ 3D Petrel × AutoCAD (không gồm `llm_engine/`).
@@ -41,8 +51,8 @@
 - Đồng bộ `8` mô hình `ONNX` (`FP32` & `INT8`): **`100.0%` đồng thuận nhãn** trên cả 4 kiến trúc.
 
 ### Nâng cấp lõi vật lý PTA & Engine 3D Petrel × AutoCAD
-- **Lõi vật lý giải tích & tự động nhận diện (`core/physics/pta_analytical_models.py`, `core/pipeline/auto_pta_identifier.py`):** Hỗ trợ đầy đủ mô hình giếng (ICVF, FCVF, UFVF, partial penetration, horizontal), vỉa (homogeneous, dual-porosity PSS/transient, dual-perm, multilayer, radial/linear composite), biên địa chất (1 chắn, 2 chắn giao nhau góc bất kỳ, kênh 2 chắn song song, chữ U, vỉa kín tròn/chữ nhật, biên đẳng áp tuyến tính/tròn) và giải chập đa lưu lượng Von Schroeter.
-- **Engine 3D Petrel × AutoCAD (`core/modeling3d/`, `src/ui/reservoir_3d_viewer.py`):** Lưới Corner-Point mịn (`120×120×24` / Ultra `200×200×40`), LGR `sinh`, chế độ PEBI/Voronoi, shader GLSL `fwidth()` không răng cưa (`OpenGL 4.1 Core` + `WebGL2`), mặt đẳng áp 3D, đường dòng chảy RK2, ViewCube, 4-Pane CAD Quad View, thước đo CAD bất biến theo Z-Scale và xuất ảnh `4K PNG` / `.GLB` / `.OBJ` / `.gltf` / HTML5 WebGL2.
+- **Lõi vật lý giải tích & tự động nhận diện (`core/physics/pta_analytical_models.py`, `core/pipeline/auto_pta_identifier.py`):** Hỗ trợ đầy đủ mô hình giếng, vỉa, biên địa chất và giải chập đa lưu lượng Von Schroeter.
+- **Engine 3D Petrel × AutoCAD (`core/modeling3d/`, `src/ui/reservoir_3d_viewer.py`):** Lưới Corner-Point mịn (`120×120×24` / Ultra `200×200×40`), LGR `sinh`, chế độ PEBI/Voronoi, shader GLSL `fwidth()`, mặt đẳng áp 3D, đường dòng chảy RK2, ViewCube, 4-Pane CAD Quad View, thước đo CAD bất biến theo Z-Scale và xuất `4K PNG` / `.GLB` / `.OBJ` / HTML5 WebGL2.
 - **Quy chuẩn đánh phiên bản gói cài đặt:** Bổ sung hậu tố `_v<X.Y>.zip` thống nhất cho cả `Core_Portable` và `Offline_Installer` với cơ chế tự động tăng `+0.1`.
 
 ### Kiểm thử, Chữ ký số & Phòng sạch

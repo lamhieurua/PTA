@@ -6,7 +6,7 @@
 
 **Phiên bản mới nhất:** `v4.3` (`2026-12-28`) · **Bản quyền:** `Copyright (c) 2026 BabyLeeSiniuchi` (`Ed25519: BLS-209A-FE83-B5FB-F19E`)
 
-[Review chính](#phần-i--review-chính-của-dự-án) · [Mô phỏng 3D động](#1-mô-phỏng-vật-lý-đồng-bộ-2d-log-log--3d-reservoir) · [Kiến trúc](#2-kiến-trúc-hệ-thống--6-trụ-cột-kỹ-thuật) · [Kiểm định AI](#3-đánh-giá-kiểm-định-tổng-thể-locked_blind_test-n--1501) · [Bảo mật & dữ liệu](#4-bảo-mật--an-toàn-dữ-liệu-cá-nhân) · [Tải xuống](#5-tải-xuống--cài-đặt-nhanh-v43) · [Review các bản cập nhật](#phần-ii--review-các-bản-cập-nhật)
+[Review chính](#phần-i--review-chính-của-dự-án) · [Mô phỏng 3D động](#1-mô-phỏng-vật-lý-đồng-bộ-2d-log-log--3d-reservoir) · [Kiến trúc](#2-kiến-trúc-hệ-thống--6-trụ-cột-kỹ-thuật) · [Kiểm định AI](#3-đánh-giá-kiểm-định-tổng-thể-locked_blind_test-n--1501) · [Bảo mật & dữ liệu](#4-bảo-mật--an-toàn-dữ-liệu-cá-nhân) · [Cấu hình máy](#5-lưu-ý-cấu-hình-máy-khi-chạy-mô-hình) · [Tải xuống](#6-tải-xuống--cài-đặt-nhanh-v43) · [Review các bản cập nhật](#phần-ii--review-các-bản-cập-nhật)
 
 </div>
 
@@ -101,7 +101,42 @@ flowchart LR
 
 ---
 
-## 5. Tải xuống & Cài đặt nhanh (`v4.3`)
+## 5. Lưu ý cấu hình máy khi chạy mô hình
+
+### 5.1. So sánh yêu cầu giữa 2 gói phát hành (`v4.3`)
+
+| Hạng mục | **Core Portable** *(4 mạng PTA + `v5.1` + DeepONet 3D)* | **Offline Installer** *(thêm `Gemma 4 26B A4B` offline)* |
+|---|---|---|
+| **Hệ điều hành** | Windows 10 / 11 64-bit | Windows 10 / 11 64-bit |
+| **CPU** | Tối thiểu 4 luồng (khuyến nghị 6+ nhân) | Khuyến nghị 6–16 nhân vật lý (khi chia tầng MoE lên CPU) |
+| **RAM** | Tối thiểu **`8 GB`** · Khuyến nghị **`16 GB`** | Khuyến nghị **`24–32 GB`** *(tối ưu **`32 GB`** trên GPU 8 GB VRAM)* |
+| **GPU / VRAM** | **Không bắt buộc** *(tự chạy CPU fallback)*; GPU NVIDIA CUDA `≥ 4 GB` tăng tốc suy luận & 3D | Khuyến nghị **NVIDIA RTX `≥ 8 GB VRAM`** *(đã kiểm thử trên `RTX 4060 8 GB`)* |
+| **Ổ cứng trống** | Tối thiểu **`2 GB`** *(tải `296.2 MB` + giải nén & báo cáo)* | Khuyến nghị **SSD trống `≥ 45–50 GB`** *(tải `18.78 GB` + giải nén `~20+ GB`)* |
+| **Hiển thị 3D** | `OpenGL 4.1 Core` (hoặc tự chuyển chế độ nền `QPainter` khi máy headless) | `OpenGL 4.1 Core` khuyến nghị cho chế độ **High / Ultra** (`200×200×40`) |
+
+### 5.2. Cơ chế tự động chia tải GPU / CPU cho `Gemma 4 26B A4B` (`Offline Installer`)
+
+Tổng dung lượng mô hình ngôn ngữ trong `llm_engine/` gồm: `gemma-4-26B-A4B-it-UD-Q4_K_XL.gguf` (**`16.22 GB`**), `mmproj-BF16.gguf` (**`1.14 GB`**) và adapter LoRA (**`0.93 GB`**). Khi khởi chạy, `recommend_gemma26b_offload()` (`src/utils/hardware.py`) tự chọn cấu hình tối ưu theo VRAM và RAM:
+
+| Cấu hình VRAM / RAM phát hiện | Chế độ `llama-server` tự động | Ngữ cảnh (`-c`) | Trải nghiệm dự kiến |
+|---|---|---:|---|
+| **`VRAM ≥ 20 GB`** | Toàn bộ GPU (`-ngl 99 --n-cpu-moe 0 -fa on`) | `16.384` | Rất nhanh, gần như không tốn RAM hệ thống |
+| **`VRAM 11.5–19.9 GB`** *(vd. RTX 3060 12 GB / 4070)* | Lai GPU + CPU (`--n-cpu-moe 12 -fa on`) | `16.384` | Nhanh, ổn định |
+| **`VRAM 7.0–11.4 GB` & `RAM ≥ 24 GB`** *(vd. **`RTX 4060 8 GB + 32 GB RAM`**)* | Lai GPU + CPU (`--n-cpu-moe 21 -fa on`, KV `q8_0`) | `16.384` | Cấu hình mục tiêu ổn định *(tự tăng vùng trống VRAM cho ~`930 MB` LoRA)* |
+| **`VRAM 3.5–6.9 GB`** | Lai nặng CPU (`--n-cpu-moe 28 -fa on`) | `8.192` | Chạy được, tốc độ trung bình – chậm |
+| **`VRAM < 3.5 GB` hoặc không có GPU NVIDIA** | Fallback CPU hoàn toàn (`-ngl 0 -fa off`, tắt GPU `mmproj`) | `8.192` | Chậm đáng kể; **nên dùng `Core Portable`** nếu máy yếu |
+
+### 5.3. Mẹo vận hành ổn định
+
+- **Đóng bớt ứng dụng nặng RAM** (trình duyệt nhiều tab, phần mềm CAD/mô phỏng lớn) trước khi bật trợ lý `Gemma 4` trên máy `8 GB VRAM` hoặc `16–24 GB RAM`.
+- **Không bắt buộc có GPU cho phân tích PTA:** Gói **`Core Portable v4.3`** đã vượt kiểm thử phòng sạch **chạy hoàn toàn trên CPU** (đủ 4 mạng AI, `HierarchicalPTANet v5.1`, `Reservoir3DSurrogateNet` DeepONet 3D, xuất Excel công thức gốc & 3D `.png/.glb/.obj`).
+- **Tự động dự phòng tràn VRAM:** Nếu GPU gặp lỗi `CUDA / OOM` khi nạp `llama-server.exe`, ứng dụng tự động chuyển sang cấu hình CPU/VRAM thấp để tránh treo.
+- **Nếu tự huấn luyện lại mô hình:** 4 mạng PTA, `HierarchicalPTANet v5.1` và `Reservoir3DSurrogateNet` huấn luyện cục bộ trên **`RTX 4060 8 GB`**; riêng fine-tune **`Gemma 4 26B A4B`** khuyến nghị chạy trên GPU đám mây (`A100 40GB/80GB` hoặc `L4`).
+- **Đường dẫn giải nén:** Đặt thư mục ứng dụng ở đường dẫn ngắn không dấu (như `D:\PTA_Studio\`) trên ổ **SSD** để giảm thời gian nạp trọng số và mô hình `.gguf`.
+
+---
+
+## 6. Tải xuống & Cài đặt nhanh (`v4.3`)
 
 | Gói cài đặt | Phiên bản | Tên tệp | Dung lượng | Liên kết Google Drive | SHA-256 |
 |---|---:|---|---:|---|---|

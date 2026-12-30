@@ -6,7 +6,7 @@
 
 **Phiên bản mới nhất:** `v4.3` (`2026-12-28`) · **Bản quyền:** `Copyright (c) 2026 BabyLeeSiniuchi` (`Ed25519: BLS-209A-FE83-B5FB-F19E`)
 
-[Review chính](#phần-i--review-chính-của-dự-án) · [Mô phỏng 3D động](#1-mô-phỏng-vật-lý-đồng-bộ-2d-log-log--3d-reservoir) · [Kiến trúc](#2-kiến-trúc-hệ-thống--6-trụ-cột-kỹ-thuật) · [Kiểm định AI](#3-đánh-giá-kiểm-định-tổng-thể-locked_blind_test-n--1501) · [Tải xuống](#4-tải-xuống--cài-đặt-nhanh-v43) · [Review các bản cập nhật](#phần-ii--review-các-bản-cập-nhật)
+[Review chính](#phần-i--review-chính-của-dự-án) · [Mô phỏng 3D động](#1-mô-phỏng-vật-lý-đồng-bộ-2d-log-log--3d-reservoir) · [Kiến trúc](#2-kiến-trúc-hệ-thống--6-trụ-cột-kỹ-thuật) · [Kiểm định AI](#3-đánh-giá-kiểm-định-tổng-thể-locked_blind_test-n--1501) · [Bảo mật & dữ liệu](#4-bảo-mật--an-toàn-dữ-liệu-cá-nhân) · [Tải xuống](#5-tải-xuống--cài-đặt-nhanh-v43) · [Review các bản cập nhật](#phần-ii--review-các-bản-cập-nhật)
 
 </div>
 
@@ -85,7 +85,23 @@ flowchart LR
 
 ---
 
-## 4. Tải xuống & Cài đặt nhanh (`v4.3`)
+## 4. Bảo mật & An toàn dữ liệu cá nhân
+
+> Xem chính sách đầy đủ tại **[SECURITY.md](SECURITY.md)**.
+
+| Nguyên tắc bảo vệ | Cơ chế thực thi đã kiểm chứng trong mã nguồn |
+|---|---|
+| **Offline-First & Không telemetry** | Xử lý 100% cục bộ trên máy người dùng; **không** gửi dữ liệu giếng, hội thoại hay hành vi sử dụng ra Internet (không cần tài khoản hay khóa API đám mây). |
+| **Cô lập cổng nội bộ (`localhost`)** | Trợ lý `Gemma 4` (`llama-server.exe`) chỉ gọi **`127.0.0.1:8080`**; chế độ web (`app/app.py`) chỉ lắng nghe **`127.0.0.1:5000` (`debug=False`)**. Bản `Core Portable` không mở cổng máy chủ LLM nào. |
+| **Không thu thập dữ liệu cá nhân** | Không lưu họ tên, email, mật khẩu, IP hay định danh thiết bị. Tệp thử vỉa (`.csv/.xlsx/.las`) và báo cáo xuất ra nằm hoàn toàn trên ổ đĩa của bạn. |
+| **Chặn rò rỉ tệp nhạy cảm khi đóng gói** | Tự động loại bỏ `.private_keys/`, `*.key`, `*.pem`, `.env*`, `backups/`, `.git/` và tệp override `active_learning_feedback.json` (`Core Portable v4.3`: **`0` tệp cấm**). |
+| **Chống giả mạo (`Ed25519 + SHA-256`)** | Toàn bộ **`129 / 129`** tệp mã nguồn & cấu hình ký bởi `BabyLeeSiniuchi` (`BLS-209A-FE83-B5FB-F19E`); mọi gói `.zip`/`.exe` đều kèm `.sha256.txt` và chữ ký rời `.babyleesiniuchi.sig.json`. |
+
+> **Khuyến nghị khi dùng dữ liệu mỏ mật:** Chỉ tải gói cài đặt từ liên kết chính thức bên dưới, đối chiếu `SHA-256` trước khi chạy, bật mã hóa ổ đĩa (như BitLocker) và không đính kèm `data/` hay `data/active_learning_feedback.json` khi chia sẻ ứng dụng.
+
+---
+
+## 5. Tải xuống & Cài đặt nhanh (`v4.3`)
 
 | Gói cài đặt | Phiên bản | Tên tệp | Dung lượng | Liên kết Google Drive | SHA-256 |
 |---|---:|---|---:|---|---|

@@ -16,17 +16,19 @@
 
 ## Tổng quan & Giá trị cốt lõi
 
+> Xem bài đánh giá tổng quan đầy đủ tại **[docs/project_review.md](docs/project_review.md)**.
+
 **PTA FlowRegime Studio** được thiết kế cho kỹ sư mỏ dầu khí và nhóm nghiên cứu để tự động hóa trọn vẹn chu trình minh giải số liệu thử vỉa áp suất từ tệp thô (`.csv`, `.txt`, `.xlsx`, `.las`) đến kết luận địa chất – vỉa chứa, mô hình 3D tương tác và hồ sơ kiểm chứng có thể truy xuất từng công thức:
 
 - **Tự động & minh bạch toán học:** Kết hợp mô hình học sâu với đạo hàm **Bourdet** thích nghi theo thời gian chồng chập $t_e$ và công thức giải tích chuẩn ngành (`Field 70.6 / 162.6`, `SI`, `Petrobras Metric 9.517`).
 - **Kiểm định trung thực (Zero Fabrication):** Mọi số liệu công bố đều đo trên tập kiểm thử mù khóa cứng `locked_blind_test` (`n = 1.501`, chia nhóm cấp giếng/mô hình `overlap = 0` trên cả 5 khóa rò rỉ). Dữ liệu đối chứng phần mềm thương mại `KAPPA Saphir` được ghi nhận minh bạch ở trạng thái `PENDING_USER_EXTERNAL_DATA`.
 - **Sẵn sàng mang đi trình diễn & làm việc offline:** Đóng gói thành 2 phiên bản di động (**Core Portable** gọn nhẹ chạy tốt cả trên CPU laptop phổ thông và **Offline Installer** đầy đủ kèm `Gemma 4 26B A4B`).
 
-→ **[Đọc bài review chính chi tiết của dự án](docs/project_review.md)**
-
 ---
 
 ## 1. Mô phỏng vật lý đồng bộ 2D Log-Log × 3D Reservoir
+
+> Xem chi tiết Engine 3D Petrel × AutoCAD tại **[docs/simulation_3d.md](docs/simulation_3d.md)**.
 
 <div align="center">
 
@@ -34,15 +36,13 @@
 
 <sub><em>Hình động giải tích thực (phương pháp giếng ảnh — 1 đứt gãy chắn kín tại $L_1 = 350$ ft): theo dõi trực tiếp sóng suy giảm áp suất $P(x, y, t)$ lan truyền, phản xạ tại mặt đứt gãy và đồng bộ từng thời điểm với ba pha <strong>WBS (+1) → IARF (1×) → Sealing Fault (2×)</strong> trên đồ thị Log-Log Bourdet.</em></sub>
 
-<br/><br/>
-
-→ **[Mở trang chi tiết Mô phỏng 3D & Engine Petrel × AutoCAD](docs/simulation_3d.md)**
-
 </div>
 
 ---
 
 ## 2. Kiến trúc hệ thống & 6 trụ cột kỹ thuật
+
+> Xem kiến trúc chi tiết & công thức Shannon Entropy tại **[docs/architecture.md](docs/architecture.md)**.
 
 ```mermaid
 flowchart LR
@@ -66,11 +66,11 @@ flowchart LR
 | **5** | **Engine 3D Petrel × AutoCAD** | Lưới Corner-Point mịn (`120×120×24` / Ultra `200×200×40`), LGR `sinh`, chế độ PEBI/Voronoi, shader GLSL `fwidth()` không răng cưa (`OpenGL 4.1 Core` + `WebGL2`), mặt đẳng áp 3D, đường dòng chảy RK2, ViewCube, 4-Pane Quad View, thước đo CAD bất biến theo Z-Scale và xuất **`4K PNG` / `.GLB` / `.OBJ` / HTML5 WebGL2**. |
 | **6** | **Báo cáo kỹ sư & Trợ lý AI ngoại tuyến** | Xuất tệp **Excel 4 sheet chứa công thức gốc (`native formula`)** + biểu đồ `ScatterChart` (độ lệch App vs Excel **`0.0`**), báo cáo PDF chuyên sâu và phân tích điểm nút `IPR–VLP`. Tích hợp tùy chọn **`Gemma 4 26B A4B`** (`llama-server.exe`) ở bản `Offline Installer`. |
 
-→ **[Mở trang chi tiết Kiến trúc hệ thống & công thức Entropy](docs/architecture.md)**
-
 ---
 
 ## 3. Đánh giá kiểm định tổng thể (`locked_blind_test`, `n = 1.501`)
+
+> Xem bảng Ablation, 8 chế độ dòng chảy & ONNX đầy đủ tại **[docs/ai_benchmarks.md](docs/ai_benchmarks.md)**.
 
 <div align="center">
 
@@ -91,8 +91,6 @@ flowchart LR
 | **Kiểm định kỹ thuật & bảo mật** | **`184 passed, 0 failed`** (`pytest`), **`ONNX FP32`** đồng thuận **`100.0%`** cả 4 mạng, chữ ký số **`Ed25519 BabyLeeSiniuchi`** xác thực **`129 / 129`** tệp, phòng sạch CPU `Core Portable` **`0` tệp cấm** và sai lệch Excel **`0.0`**. |
 | **Giới hạn hiện tại (cần hoàn thiện thêm)** | Chưa có tệp xuất tham chiếu thương mại **`KAPPA Saphir`** độc lập (`PENDING_USER_EXTERNAL_DATA`); `Gemma 4 26B A4B` chưa fine-tune lại ở đợt `v4.3` (giữ bản sẵn có trong `Offline Installer`). |
 
-→ **[Mở trang chi tiết Bảng kiểm định AI, Ablation & ONNX](docs/ai_benchmarks.md)**
-
 ---
 
 ## 4. Bảo mật & An toàn dữ liệu cá nhân
@@ -112,6 +110,8 @@ flowchart LR
 ---
 
 ## 5. Lưu ý cấu hình máy khi chạy mô hình
+
+> Xem hướng dẫn phần cứng & dung lượng `llm_engine/` đầy đủ tại **[docs/hardware_guide.md](docs/hardware_guide.md)**.
 
 ### 5.1. So sánh yêu cầu giữa 2 gói phát hành (`v4.3`)
 
@@ -144,11 +144,11 @@ Tổng dung lượng mô hình ngôn ngữ trong `llm_engine/` gồm: `gemma-4-2
 - **Nếu tự huấn luyện lại mô hình:** 4 mạng PTA, `HierarchicalPTANet v5.1` và `Reservoir3DSurrogateNet` huấn luyện cục bộ trên **`RTX 4060 8 GB`**; riêng fine-tune **`Gemma 4 26B A4B`** khuyến nghị chạy trên GPU đám mây (`A100 40GB/80GB` hoặc `L4`).
 - **Đường dẫn giải nén:** Đặt thư mục ứng dụng ở đường dẫn ngắn không dấu (như `D:\PTA_Studio\`) trên ổ **SSD** để giảm thời gian nạp trọng số và mô hình `.gguf`.
 
-→ **[Mở trang chi tiết Hướng dẫn cấu hình máy & dung lượng mô hình](docs/hardware_guide.md)**
-
 ---
 
 ## 6. Tải xuống & Cài đặt nhanh (`v4.3`)
+
+> Xem hướng dẫn tải xuống, kiểm tra SHA-256 & cài đặt đầy đủ tại **[docs/downloads.md](docs/downloads.md)**.
 
 | Gói cài đặt | Phiên bản | Tên tệp | Dung lượng | Liên kết Google Drive | SHA-256 |
 |---|---:|---|---:|---|---|
@@ -164,13 +164,11 @@ Tổng dung lượng mô hình ngôn ngữ trong `llm_engine/` gồm: `gemma-4-2
    Get-FileHash .\PTA_FlowRegime_Studio_Core_Portable_v4.3.zip -Algorithm SHA256
    ```
 
-→ **[Mở trang chi tiết Tải xuống & Cài đặt nhanh](docs/downloads.md)**
-
 ---
 
 # PHẦN II — REVIEW CÁC BẢN CẬP NHẬT
 
-*(Cuộn xuống bên dưới để xem nhanh đánh giá từng phiên bản, hoặc mở **[Trung tâm các bản cập nhật](docs/releases_index.md)** / từng tệp riêng trong thư mục `releases/`.)*
+> Xem bảng so sánh & danh mục đầy đủ các phiên bản tại **[docs/releases_index.md](docs/releases_index.md)**.
 
 | Phiên bản | Ngày phát hành | Trạng thái | Hồ sơ review chi tiết | Điểm mới cốt lõi |
 |---|---:|---|---|---|

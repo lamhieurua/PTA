@@ -1,4 +1,10 @@
+<div align="center">
+
+[← Trang chủ README](README.md) · [Review chính](docs/project_review.md) · [Mô phỏng 3D động](docs/simulation_3d.md) · [Kiến trúc](docs/architecture.md) · [Kiểm định AI](docs/ai_benchmarks.md) · **Bảo mật & dữ liệu** · [Cấu hình máy](docs/hardware_guide.md) · [Tải xuống](docs/downloads.md) · [Các bản cập nhật](docs/releases_index.md)
+
 # Chính Sách Bảo Mật & An Toàn Dữ Liệu Cá Nhân
+
+</div>
 
 **Dự án:** `PTA FlowRegime Studio` (`v4.3`)  
 **Chủ sở hữu bản quyền:** `BabyLeeSiniuchi` (`Ed25519: BLS-209A-FE83-B5FB-F19E`)
